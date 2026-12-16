@@ -38,7 +38,7 @@ public class GuestRequestService {
 		Specification<GuestRequestEntity> specification = (root, query, criteriaBuilder) -> {
 			List<Predicate> predicates = new ArrayList<>();
 			if (status != null) {
-				predicates.add(criteriaBuilder.equal(root.get("status"), status));
+				predicates.add(criteriaBuilder.equal(root.get("requestStatus"), status));
 			}
 			if (priority != null) {
 				predicates.add(criteriaBuilder.equal(root.get("requestPriority"), priority));
@@ -69,8 +69,8 @@ public class GuestRequestService {
 	@Transactional
 	public RequestResponseDTO updateStatus( Long id, UpdateRequestStatusDTO dto) {
 		GuestRequestEntity request = findRequestById(id);
-		request.setStatus(dto.getStatus());
-		log.info("Updated guest request {} status to {}", id, request.getStatus());
+		request.setRequestStatus(dto.getRequestStatus());
+		log.info("Updated guest request {} status to {}", id, request.getRequestStatus());
 		return toResponseDTO(request);
 	}
 
@@ -95,7 +95,7 @@ public class GuestRequestService {
 		request.setRequestPriority(dto.getRequestPriority() == null ? RequestPriority.NORMAL : dto.getRequestPriority());
 		request.setRequestType(dto.getRequestType());
 		request.setDescription(dto.getDescription());
-		request.setStatus(RequestStatus.PENDING);
+		request.setRequestStatus(RequestStatus.PENDING);
 
 		GuestRequestEntity savedRequest = guestRequestRepository.saveAndFlush(request);
 		log.info("Created guest request {}", savedRequest.getId());
@@ -124,7 +124,7 @@ public class GuestRequestService {
 				entity.getRequestType(),
 				entity.getRequestPriority(),
 				entity.getDescription(),
-				entity.getStatus(),
+				entity.getRequestStatus(),
 				entity.getCreatedAt(),
 				entity.getUpdatedAt()
 		);

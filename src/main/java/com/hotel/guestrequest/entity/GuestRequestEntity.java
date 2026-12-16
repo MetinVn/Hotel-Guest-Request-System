@@ -43,7 +43,7 @@ public class GuestRequestEntity {
 
 	@Column(name = "status", nullable = false)
 	@Enumerated(EnumType.STRING)
-	private RequestStatus status;
+	private RequestStatus requestStatus;
 
 	@ColumnDefault("'NORMAL'")
 	@Column(name = "priority", nullable = false)

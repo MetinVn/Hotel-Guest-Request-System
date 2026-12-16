@@ -10,5 +10,5 @@ import lombok.Setter;
 public class UpdateRequestStatusDTO {
 
 	@NotNull(message = "Status cannot be null")
-	private RequestStatus status;
+	private RequestStatus requestStatus;
 }
